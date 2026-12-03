@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('libros', function (Blueprint $table) {
             $table->id();
             $table-> string('isbn', 13)->unique();
-            $table-> string('titulo')->nullable(false);
+            $table-> string('titulo')->nullable(false)->index();
             $table-> text('sinopsis')->nullable();
             $table-> unsignedSmallInteger('anio_publicacion')->nullable();
-            $table-> unsignedsInteger('paginas')->nullable();
+            $table-> unsignedInteger('paginas')->nullable();
             $table-> decimal('precio', total: 8, places: 2)->default(00000000.00);
             $table-> string('idioma', 2)->default('es')->comment('código ISO 639-1');
             $table->boolean('disponible')->default(true);
