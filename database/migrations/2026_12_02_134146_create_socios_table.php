@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('apellidos');
             $table->index(['nombre','apellidos']);
             $table->string('email')->unique();
-            $table->string('telefono')->nullable();
+            $table->string('telefono', 20)->nullable();
             $table->enum('tipo', ['alumno','profesor','personal'])->default('alumno');
             $table->timestamp('fecha_alta')->useCurrent();
             $table->timestamps();

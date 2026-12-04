@@ -21,6 +21,8 @@ return new class extends Migration
             $table-> decimal('precio', total: 8, places: 2)->default(00000000.00);
             $table-> string('idioma', 2)->default('es')->comment('código ISO 639-1');
             $table->boolean('disponible')->default(true);
+            $table->foreignId('autor_id')->constrained('autores')->restrictOnDelete();
+            $table->foreignId('editorial_id')->nullable()->constrained('editoriales')->nullOnDelete();
             $table->timestamps();
         });
     }

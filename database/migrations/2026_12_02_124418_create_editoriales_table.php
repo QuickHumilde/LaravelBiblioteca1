@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('editoriales', function (Blueprint $table) {
             $table->id();
             $table-> string('nombre',50)->unique();
+            $table-> string('ciudad',50)->nullable();
             $table->timestamps();
         });
     }
